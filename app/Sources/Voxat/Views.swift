@@ -682,8 +682,9 @@ struct ProfilePane: View {
     var body: some View {
         if let profile = model.profile(profileID) {
             let active = model.isActive(profileID)
-            Form {
-                Section {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 10) {
+                GroupBox {
                     HStack(spacing: 14) {
                         ProfileIconButton(profile: profile)
                         VStack(alignment: .leading, spacing: 3) {
@@ -713,7 +714,7 @@ struct ProfilePane: View {
                         .fixedSize()
                     }
                     .padding(.vertical, 4)
-
+                    Divider().padding(.vertical, 6)
                     VStack(spacing: 10) {
                         // Selecting a profile activates it; while it's switching (a moment), the
                         // waveform dims instead of showing the previous profile.
@@ -734,11 +735,8 @@ struct ProfilePane: View {
                     }
                     .padding(.vertical, 6)
                 }
-                Section {
-                    SignalFlow(profile: profile)
-                } header: {
-                    Text("Signal Flow")
-                } footer: {
+                GroupBox("Signal Flow") { SignalFlow(profile: profile) }
+                    .padding(.top, 16)
                     HStack {
                         Text(profile.effects.count > 1 ? "Drag effects to reorder. Audio flows left to right." : "Audio flows left to right.")
                         Spacer()
@@ -749,7 +747,7 @@ struct ProfilePane: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 }
-
+                .padding(20)
             }
         }
     }
